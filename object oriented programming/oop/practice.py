@@ -37,6 +37,9 @@ class Student:
     def get_name(self):
         return self.__name
 
+    def marks(self):
+        return 
+
 class Subject(Student):
     def __init__(self,roll_n,name,subject):
         super().__init__(roll_n,name)
@@ -50,3 +53,45 @@ s4 = Subject(104,"ashitosh","maths")
 # print(s1.get_name())
 # print(s4.fullname())
 print(s4.get_name())
+
+
+
+
+
+
+
+
+
+class Student:
+    def __init__(self, roll_n, name, subject_marks):
+        self.roll_n = roll_n
+        self.name = name
+        self.subject_marks = subject_marks
+
+    def marks(self):
+        if not self.subject_marks:
+            return "No marks recorded"
+        return ", ".join(
+            f"{subject}: {score}"
+            for subject, score in self.subject_marks.items()
+        )
+
+
+class Subject:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def marks(self):
+        return f"{self.name}: {self.score}"
+
+
+def show_marks(item):
+    print(item.marks())
+
+
+student = Student(101, "ayush_b", {"Maths": 85, "Science": 92})
+maths = Subject("Maths", 85)
+
+show_marks(student)  # Maths: 85, Science: 92
+show_marks(maths)    # Maths: 85
