@@ -5,6 +5,10 @@ class company:
     def __init__(self,name):
         self.name = name
         self.__salary = 0
+    def get_details(self):
+        print(self.name)
+        print(self.get_sal())
+        print(self.calculatebonus())
 
     def set_sal(self,salary):
         if salary >= 0:
@@ -20,5 +24,7 @@ class company:
 
 emp1 = company("ayush")
 emp1.set_sal(91000)
-print(emp1.get_sal())
+# print(emp1.get_sal())
+
+emp1.get_details()
 
