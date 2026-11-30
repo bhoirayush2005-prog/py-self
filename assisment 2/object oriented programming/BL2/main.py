@@ -21,3 +21,4 @@ class company:
 emp1 = company("ayush")
 emp1.set_sal(91000)
 print(emp1.get_sal())
+
