@@ -10,11 +10,15 @@ class company:
         print(self.get_sal())
         print(self.calculatebonus())
 
-    def set_sal(self,salary):
-        if salary >= 0:
+    def set_sal(self, salary):
+        try:
+            if salary <= 0:
+                raise ValueError("salary should be more than zero...")
             self.__salary = salary
-        else:
-            print("input salary is invallid")
+        except ValueError as e:
+            print("error: ",e)
+            
+            
 
     def get_sal(self):
         return self.__salary
@@ -23,8 +27,9 @@ class company:
         return bonus.calculate_bonus(self.__salary)
 
 emp1 = company("ayush")
-emp1.set_sal(91000)
+# emp1.set_sal(-1)
 # print(emp1.get_sal())
 
 emp1.get_details()
+emp1.set_sal(-1)
 
