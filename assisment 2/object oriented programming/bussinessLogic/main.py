@@ -15,6 +15,6 @@ class Student:
         print("Grade:", self.calculate_grade())
 
 
-s1 = Student("Ram", 85)
+s1 = Student("Ram", 90)
 
 s1.display_details()
