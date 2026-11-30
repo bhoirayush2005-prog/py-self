@@ -22,6 +22,8 @@
 
 import grade1
 import datetime
+import time
+import threading
 
 class student:
     def __init__(self,r_no,name):
@@ -40,14 +42,21 @@ class student:
         
     def get_marks(self):
         return self.__marks
+    
     def calculategrades(self):
         return grade1.get_grade(self.__marks)
+    
     def details(self):
         print("roll number : ",self.r_no)
         print("name : ",self.name)
         print("marks : ",self.get_marks())
         print("grades : ",self.calculategrades())
         print("registation time : ",self.registration_date.strftime("%d-%m-%y"))
+
+    def generate_report(self):
+        print("report is generating")
+        time.sleep(3)
+        print("report is sucessfully generated")
 
 
 
@@ -58,4 +67,7 @@ s2=student(102,"name2")
 s2.set_marks(89)
 s2.details()
 
-
+t1=threading.Thread(target=s1.generate_report())
+t1.start()
+t1.join()
+print("program completed")
