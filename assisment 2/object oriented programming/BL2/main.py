@@ -9,6 +9,7 @@ class company:
         print(self.name)
         print(self.get_sal())
         print(self.calculatebonus())
+        print(self.total_salary())
 
     def set_sal(self, salary):
         try:
@@ -22,6 +23,8 @@ class company:
 
     def get_sal(self):
         return self.__salary
+    def total_salary(self):
+        return self.__salary + self.calculatebonus()
 
     def calculatebonus(self):
         return bonus.calculate_bonus(self.__salary)
@@ -29,7 +32,7 @@ class company:
 emp1 = company("ayush")
 # emp1.set_sal(-1)
 # print(emp1.get_sal())
+emp1.set_sal(100000)
 
 emp1.get_details()
-emp1.set_sal(-1)
 
