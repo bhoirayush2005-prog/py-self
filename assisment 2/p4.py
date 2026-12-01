@@ -55,7 +55,7 @@ class Bankaccount:
 
     def withdrawl(self,amount):
         try:
-            if amount < 0:
+            if amount <= 0:
                 raise ValueError("cannot withdrwal amount cannot be negative or zero")
             elif amount > self.__balance:
                 raise ValueError("insufficient balance")
@@ -103,7 +103,7 @@ t1.start()
 
 t1.join()
 c1.deposit(1000)
-c1.withdrawl(500)
+c1.withdrawl(5500)
 
 c1.display()
 
